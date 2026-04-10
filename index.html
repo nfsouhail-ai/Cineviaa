@@ -1,11 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cinevia</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinévia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-container">
+       <a href="#hero-section" onclick="naviguerVersSection('hero-section', 'Accueil'); return false;"><img src="cinevia (A2 (Landscape)) (1).png" alt="Cinévia" class="logo" /></a>
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-overlay" onclick="toggleMenu()"></div>
+      <div class="nav-links">
+
+        <a href="#hero-section" class="active" onclick="naviguerVersSection('hero-section', 'Accueil'); return false;">Accueil</a>
+        <a href="#section-films" onclick="naviguerVersSection('section-films', 'Films'); return false;">Films</a>
+        <a href="#section-fav" onclick="naviguerVersSection('section-fav', 'Favoris'); return false;">Favoris</a>
+      </div>
+      <div class="nav-right">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Changer de thème">🌙</button>
+        <input type="text" class="recherche" placeholder="Rechercher..." id="recherche" oninput="rechercherFilm()" />
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero" id="hero-section">
+    <div class="hero-contenu">
+      <h1>Découvrez les meilleurs films </h1>
+      <p>Explorez, recherchez et ajoutez vos films préférés</p>
+      <button class="btn-hero" onclick="naviguerVersSection('section-films', 'Films')">
+        Explorer maintenant
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== FILTRES ===== -->
+  <div class="filtres">
+    <button class="filtre-btn actif" onclick="filtrer('Tous')">Tous</button>
+    <button class="filtre-btn" onclick="filtrer('Action')">Action</button>
+    <button class="filtre-btn" onclick="filtrer('Comédie')">Comédie</button>
+    <button class="filtre-btn" onclick="filtrer('Drame')">Drame</button>
+  </div>
+
+  <!-- ===== GRILLE FILMS ===== -->
+  <div id="section-films">
+    <h2 class="section-titre">Films populaires</h2>
+    <div class="grille" id="grille"></div>
+  </div>
+
+  <!-- ===== FAVORIS SUR ACCUEIL ===== -->
+  <div id="section-fav">
+    <h2 class="section-titre">Mes Favoris ❤️</h2>
+    <div class="grille" id="grille-fav-home"></div>
+    <p class="message-vide" id="msg-fav-home"></p>
+  </div>
+
+  <!-- ===== MODALE ===== -->
+  <div class="modale-fond" id="modale-fond">
+    <div class="modale">
+      <button class="fermer" onclick="fermerModale()">✕</button>
+      <img id="modale-img" src="" alt="" />
+      <span class="modale-categorie" id="modale-categorie"></span>
+      <h2 id="modale-titre"></h2>
+      <p id="modale-desc"></p>
+      <button class="btn-favori" id="btn-favori" onclick="toggleFavori()">♡ Ajouter aux favoris</button>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>© 2026 Cinevia - Tous droits réservés</p>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
